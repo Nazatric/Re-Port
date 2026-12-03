@@ -274,6 +274,11 @@ const DICT: Record<string, [string, string, string, string]> = {
   "{i} of {n}": ["{i} de {n}", "{i} de {n}", "{i} / {n}", "{i} / {n}"],
   "Theme": ["Tema", "Tema", "थीम", "主题"],
   "Vector backdrop": ["Fondo vectorial", "Fundo vetorial", "वेक्टर बैकड्रॉप", "矢量背景"],
+  "Support": ["Apoyar", "Apoiar", "समर्थन करें", "支持"],
+  "Support Re:Port": ["Apoya Re:Port", "Apoie o Re:Port", "Re:Port का समर्थन करें", "支持 Re:Port"],
+  "Free, ad-free, fully offline. A chai-sized UPI tip is always welcome.": ["Gratis, sin anuncios, totalmente sin conexión. Un pequeño consejo por UPI siempre es bienvenido.", "Grátis, sem anúncios, totalmente offline. Uma gorjeta via UPI do tamanho de um chai é sempre bem-vinda.", "मुफ़्त, बिना विज्ञापन, पूरी तरह ऑफ़लाइन। UPI पर एक छोटी सी टिप हमेशा स्वागत योग्य है।", "免费、无广告、完全离线。随时欢迎通过 UPI 支付一笔小额打赏。"],
+  "Open donate page": ["Abrir página de donación", "Abrir página de doação", "दान पेज खोलें", "打开捐赠页面"],
+  "Couldn't open the donate page": ["No se pudo abrir la página de donación", "Não foi possível abrir a página de doação", "दान पेज नहीं खोला जा सका", "无法打开捐赠页面"],
 };
 
 const INDEX: Record<Exclude<LangCode, "en">, number> = { es: 0, pt: 1, hi: 2, zh: 3 };

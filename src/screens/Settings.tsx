@@ -2,6 +2,7 @@ import { startTransition, useEffect, useMemo, useRef, useState, type ChangeEvent
 import {
   Camera,
   Circle,
+  Heart,
   Image as ImageIcon,
   Info,
   RefreshCw,
@@ -31,6 +32,8 @@ import { cn } from "@/utils/cn";
 import { openExternal } from "@/lib/external";
 import { languages, t } from "@/lib/i18n";
 import { APP_VERSION, checkForUpdateCached, RELEASES_URL, type UpdateResult } from "@/lib/update";
+
+const DONATE_URL = "https://nazatric.github.io/Re-Port/";
 
 const themes: { id: ThemeName; name: string; preview: string }[] = [
   { id: "nxe", name: t("NXE Green"), preview: "linear-gradient(180deg,#d9f183,#8cc63e 60%,#639f24)" },
@@ -266,6 +269,21 @@ export function SettingsScreen() {
       <section className="mt-5 px-4">
         <div className="t-white-shadow mb-2 px-2 text-[12px] font-bold uppercase tracking-wider text-ink-soft">{t("About")}</div>
         <Glass><SettingRow icon={Info} color="#1f7fd6" title={t("About Re:Port")} subtitle={t("Catalog and downloads")} chevron onClick={() => push({ type: "about" })} last /></Glass>
+      </section>
+      <section className="mt-5 px-4">
+        <div className="t-white-shadow mb-2 px-2 text-[12px] font-bold uppercase tracking-wider text-ink-soft">{t("Support")}</div>
+        <Glass className="p-3.5">
+          <div className="relative z-[2] flex items-start gap-3">
+            <span className="icon-gloss grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#c9ee6a] to-[#5f9f22] text-white"><Heart size={17} /></span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[14px] font-semibold text-ink">{t("Support Re:Port")}</div>
+              <p className="mt-0.5 text-[11.5px] text-ink-soft">{t("Free, ad-free, fully offline. A chai-sized UPI tip is always welcome.")}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" onClick={() => void openExternal(DONATE_URL).catch(() => showToast(t("Couldn't open the donate page")))} className="press rounded-full bg-black/10 px-3 py-1.5 text-[11px] font-semibold text-ink">{t("Open donate page")}</button>
+              </div>
+            </div>
+          </div>
+        </Glass>
       </section>
       <div className="mt-8 px-6 text-center"><div className="t-light t-white-shadow text-[13px] italic text-ink-soft">{t("A directory, not an emulator.")}</div></div>
     </div>

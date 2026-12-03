@@ -91,6 +91,23 @@ For a browser preview, run `npm run dev`. To run the automated checks, build fir
 
 ---
 
+## Support this project
+
+Re:Port is free, has no ads, no telemetry and no network permission for the catalog itself.
+If it helped you find your next game, a chai-sized UPI tip is lovely — and completely
+optional.
+
+**[Open the donate page →](https://nazatric.github.io/Re-Port/)**
+&nbsp;·&nbsp; <img src="docs/support/fampay.png" alt="FamPay" width="18" height="18" align="absmiddle"> UPI ID `nazaqat@fam` (FamPay — any UPI app can pay it)
+
+<img src="docs/support/upi-qr.png" alt="UPI QR code for nazaqat@fam" width="200">
+
+Scan the QR with any UPI app, tap the Sponsor button on this repository, or
+just pay to the ID above. Pick ₹49 / ₹99 / ₹199 on the donate page and the QR
+and the "open UPI app" button both fill that amount in.
+
+---
+
 <div align="center">
   <strong>Find something wonderful. Take it with you.</strong><br />
   <sub>Made for the communities keeping games alive.</sub>

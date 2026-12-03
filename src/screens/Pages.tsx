@@ -1,10 +1,13 @@
 import { useCallback } from "react";
 import { t } from "@/lib/i18n";
-import { Info } from "lucide-react";
+import { Heart, Info } from "lucide-react";
 import { collections, data, games, type Game } from "@/data/ports";
 import { useApp } from "@/state";
+import { openExternal } from "@/lib/external";
 import { GameCard } from "./Browse";
 import { BackHeader, Glass, RePortLogo, SectionHeader } from "@/components/ui";
+
+const DONATE_URL = "https://nazatric.github.io/Re-Port/";
 
 export function CollectionPage({ name }: { name: string }) {
   const { push } = useApp();
@@ -58,6 +61,19 @@ export function AboutPage() {
             <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink"><Info size={13} className="text-lime-deep" />{k}</div>
             <div className="mt-0.5 text-[11.5px] text-ink-soft">{v}</div>
           </div>)}
+        </Glass>
+      </section>
+      <section className="mt-6 px-4">
+        <SectionHeader title={t("Support")} />
+        <Glass className="p-4">
+          <div className="flex items-start gap-3">
+            <span className="icon-gloss grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#c9ee6a] to-[#5f9f22] text-white"><Heart size={17} /></span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[13px] font-semibold text-ink">{t("Support Re:Port")}</div>
+              <p className="mt-0.5 text-[11.5px] text-ink-soft">{t("Free, ad-free, fully offline. A chai-sized UPI tip is always welcome.")}</p>
+              <button type="button" onClick={() => void openExternal(DONATE_URL).catch(() => showToast(t("Couldn't open the donate page")))} className="press mt-2 rounded-full bg-black/10 px-3 py-1.5 text-[11px] font-semibold text-ink">{t("Open donate page")}</button>
+            </div>
+          </div>
         </Glass>
       </section>
       <div className="mt-6 px-6 text-center text-[11px] leading-relaxed text-ink-soft">
