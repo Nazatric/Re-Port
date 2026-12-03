@@ -1,0 +1,5 @@
+# GitHub has no UPI funding platform, and `custom` entries must be
+# http(s) links. This one opens the donate page (UPI QR, copyable ID,
+# amount picks) served from docs/ by GitHub Pages - short enough to
+# read in the sidebar, unlike a github.com/.../blob/... path.
+custom: ["https://nazatric.github.io/Re-Port/"]
