@@ -1,5 +1,5 @@
 import { t } from "@/lib/i18n";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Search, SlidersHorizontal, X, Check } from "lucide-react";
 import {
@@ -105,6 +105,26 @@ export function Browse() {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [sheet, setSheet] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  // Issue #9: hide the search bar while scrolling down to maximize the list,
+  // and snap it back the moment the user scrolls up. Only flips state on a real
+  // direction change, so ordinary scrolling never re-renders the cards.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const lastY = useRef(0);
+  const hiddenRef = useRef(false);
+  const [barHidden, setBarHidden] = useState(false);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const y = el.scrollTop;
+      const dy = y - lastY.current;
+      lastY.current = y;
+      const want = y < 12 ? false : dy > 6 ? true : dy < -6 ? false : hiddenRef.current;
+      if (want !== hiddenRef.current) { hiddenRef.current = want; setBarHidden(want); }
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     if (!sheet) return;
     const onKey = (event: KeyboardEvent) => {
@@ -145,13 +165,14 @@ export function Browse() {
   ];
 
   return (
-    <div className="v-scroll relative h-full overflow-y-auto pb-[116px]">
+    <div ref={scrollRef} className="v-scroll relative h-full overflow-y-auto pb-[116px]">
       <header className="px-5 pt-[calc(var(--sat)+16px)]">
         <h1 className="t-light t-white-shadow text-[34px] leading-none text-ink">{t("Browse")}</h1>
         <div className="mt-1.5 text-[12.5px] text-ink-soft tabular-nums">{games.length} unofficial Android ports · {collections.length} collections</div>
       </header>
 
-      <div className="mt-4 flex items-center gap-2 px-4">
+      <div className={cn("browse-bar sticky top-[var(--sat)] z-[40] px-4 pb-2 pt-2 transition-transform duration-200 ease-out", barHidden && "-translate-y-full")}>
+        <div className="flex items-center gap-2">
         <label className="glass flex h-12 flex-1 items-center gap-2 rounded-full px-4">
           <Search size={18} className="relative z-[2] text-ink-soft" />
           <input value={filters.query} onChange={(e) => setFilters({ ...filters, query: e.target.value })} placeholder={t("Games, port projects, engines, repos…")} className="relative z-[2] w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-ink-soft/70" />
@@ -161,6 +182,7 @@ export function Browse() {
           <SlidersHorizontal size={19} className="relative z-[2]" />
           {count > 0 && <span className="absolute -right-1 -top-1 z-[3] grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#e0452f] px-1 text-[10px] font-bold text-white tabular-nums">{count}</span>}
         </button>
+        </div>
       </div>
 
       <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto px-4">

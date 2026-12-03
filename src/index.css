@@ -155,6 +155,19 @@ body {
   text-shadow: 0 1px 1px rgba(120, 25, 10, 0.35);
 }
 
+/* Sticky Browse search bar: frosted so it stays readable over any theme
+   backdrop (meadow/sky/night art), and hides on scroll-down / snaps back on
+   scroll-up (issue #9). The bottom edge fades out so cards emerge softly. */
+.browse-bar {
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.5) 72%, rgba(255, 255, 255, 0.12) 100%);
+}
+.device[data-theme="night"] .browse-bar {
+  background: linear-gradient(180deg, rgba(8, 20, 36, 0.66) 0%, rgba(8, 20, 36, 0.5) 72%, rgba(8, 20, 36, 0.12) 100%);
+}
+.reduce-motion .browse-bar { transition-duration: 0.01ms !important; }
+
 /* top-half specular sheen (the 2009 "web 2.0" gloss) */
 .sheen {
   overflow: hidden;
